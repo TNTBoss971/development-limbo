@@ -237,6 +237,7 @@ public class GameManager : MonoBehaviour
 
     public void LoreKey() // Responsiblke for taking the score and then LORIFYING it
     {
+        /*
         // If the number is divisible by the lore difficulty, then it just increases by one
 
         // if divisible, then increase lore level integer by one, else do nothing
@@ -247,6 +248,18 @@ public class GameManager : MonoBehaviour
             Debug.Log(_loreLevelInteger);
         }
         _lastScore = playerScore;
+        */
+
+        /*
+        int pointsToLore = 10;
+        if (playerScore >= pointsToLore)
+        {
+            playerScore-= pointsToLore;
+            _loreLevelInteger++;
+            pointsToLore += scaleValue;
+        }
+        */
+
     }
 
     public string PickKey()

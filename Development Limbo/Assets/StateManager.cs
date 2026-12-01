@@ -6,7 +6,8 @@ public class StateManager : MonoBehaviour
     {
         None,
         MainMenu,
-        Gameplay
+        Gameplay,
+        Results
     }
 
     public State currentState;

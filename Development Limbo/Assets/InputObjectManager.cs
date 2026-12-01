@@ -53,7 +53,7 @@ public class InputObjectManager : MonoBehaviour
         if (spawnDelay <= Time.time)
         {
             inputObjectQueue.Add(CreateKey());
-            spawnDelay = Time.time + Random.Range(0.1f, 0.75f);
+            spawnDelay = Time.time + Random.Range(0.1f, 0.75f) - gameManager.playerScore / 1000;
         }
     }
 
