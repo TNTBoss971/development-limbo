@@ -5,12 +5,15 @@ using UnityEngine;
 public class ValueDisplayer : MonoBehaviour
 {
     private GameManager gameManager;
+    private DataManager dataManager;
     private TextMeshProUGUI textMeshPro; // the display text
 
     public string valueString;
     public string templateString;
     public enum DisplayValue { Score,Accuracy,Lives }
     public DisplayValue value;
+    public enum ValueLocation { GameManager, DataManager }
+    public ValueLocation location;
 
     public bool addZerosAtEnd;
 
@@ -18,6 +21,7 @@ public class ValueDisplayer : MonoBehaviour
     void Start()
     {
         gameManager = FindAnyObjectByType<GameManager>();
+        dataManager = FindAnyObjectByType<DataManager>();
         textMeshPro = GetComponent<TextMeshProUGUI>(); // gets the text mesh
     }
 
@@ -32,17 +36,38 @@ public class ValueDisplayer : MonoBehaviour
         // score
         if (value == DisplayValue.Score)
         {
-            valueString = gameManager.playerScore.ToString();
+            if (location == ValueLocation.GameManager)
+            {
+                valueString = gameManager.playerScore.ToString();
+            }
+            if (location == ValueLocation.DataManager)
+            {
+                valueString = dataManager.lastScore.ToString();
+            }
         }
         // accuracy
         if (value == DisplayValue.Accuracy)
         {
-            valueString = (gameManager.playerAccuracy*100).ToString();
+            if (location == ValueLocation.GameManager)
+            {
+                valueString = (gameManager.playerAccuracy * 100).ToString();
+            }
+            if (location == ValueLocation.DataManager)
+            {
+                valueString = (dataManager.lastAccuracy * 100).ToString();
+            }
         }
         // lives
         if (value == DisplayValue.Lives)
         {
-            valueString = gameManager.playerLives.ToString();
+            if (location == ValueLocation.GameManager)
+            {
+                valueString = gameManager.playerLives.ToString();
+            }
+            if (location == ValueLocation.DataManager)
+            {
+                valueString = "0";
+            }
         }
         // if valueString is too long (should really only happen with long floats like Accuracy) then trim it
         if (valueString.Count() > valueCharacterCount)

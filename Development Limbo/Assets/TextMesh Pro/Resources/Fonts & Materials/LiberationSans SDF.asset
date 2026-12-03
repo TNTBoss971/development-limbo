@@ -38,12 +38,12 @@ Material:
     - _MaskSoftnessY: 0
     - _OutlineSoftness: 0
     - _OutlineWidth: 0
-    - _PerspectiveFilter: 0.875
+    - _PerspectiveFilter: 0.944
     - _ScaleRatioA: 1
     - _ScaleRatioB: 1
     - _ScaleRatioC: 1
-    - _ScaleX: 1
-    - _ScaleY: 1
+    - _ScaleX: 20
+    - _ScaleY: 20
     - _ShaderFlags: 0
     - _Sharpness: 1
     - _Stencil: 0
@@ -54,7 +54,7 @@ Material:
     - _TextureHeight: 1024
     - _TextureWidth: 1024
     - _UnderlayDilate: 0
-    - _UnderlayOffsetX: 0
+    - _UnderlayOffsetX: 0.602
     - _UnderlayOffsetY: 0
     - _UnderlaySoftness: 0
     - _VertexOffsetX: 0
