@@ -20,31 +20,32 @@ public class DevLogsManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gameManager = GetComponent<GameManager>();
+        gameManager = FindAnyObjectByType<GameManager>();
         mainMenuManager = GetComponent<MainMenuManager>();
-        dataManager = GetComponent<DataManager>();
+        dataManager = FindAnyObjectByType<DataManager>();
         stateManager = GetComponentInParent<StateManager>();
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        LoreKeyCalculator();
     }
 
     public void LoreKeyCalculator()
     {
-        int pointsToLore = 10;
+        // this is the threshold that they need to meet in order to earn new lore points
+        int pointsToLore = 1;
         if (gameManager.playerScore >= pointsToLore)
         {
-            gameManager.playerScore-= pointsToLore;
+            gameManager.playerScore -= pointsToLore;
             loreLevelInteger++;
             pointsToLore += loreDifficulty;
         }
 
         if (stateManager.currentState == StateManager.State.MainMenu)
         {
-            loreLevelInteger = (int)(loreLevelInteger * dataManager.lastAccuracy);
+            loreLevelInteger = (int)(loreLevelInteger * gameManager.playerAccuracy);
             dataManager.lastScore += loreLevelInteger;
         }
     }

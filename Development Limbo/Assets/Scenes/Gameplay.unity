@@ -1509,6 +1509,7 @@ MonoBehaviour:
   creditsWindow: {fileID: 0}
   devLogWindow: {fileID: 0}
   settingsWindow: {fileID: 0}
+  buttonCanvas: {fileID: 0}
 --- !u!1001 &170906529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9150,7 +9151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0e69a515108ea34081dc0d66055df53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _devLogs: []
+  _devLogs:
+  - {fileID: 4900000, guid: d82c1b31c7e74239bff1220585707d2b, type: 3}
   loreLevelInteger: 0
   loreDifficulty: 3
 --- !u!1 &1329577895
@@ -14469,6 +14471,7 @@ MonoBehaviour:
   creditsWindow: {fileID: 1959664901328048238}
   devLogWindow: {fileID: 1617416403}
   settingsWindow: {fileID: 2135129995}
+  buttonCanvas: {fileID: 1402498502}
 --- !u!1 &2101764897
 GameObject:
   m_ObjectHideFlags: 0

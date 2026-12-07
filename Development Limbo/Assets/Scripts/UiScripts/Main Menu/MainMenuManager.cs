@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using System.Collections;
-using System.Collections.Generic;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -23,6 +21,11 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] protected GameObject devLogWindow = null;
     [SerializeField] protected GameObject settingsWindow = null;
 
+    [Header("Other Important Variable References")]
+    [SerializeField] protected GameObject buttonCanvas = null; // the physics colliders for the buttons still stay on even after game started. we can't let that happen.
+
+    // private variables
+    private bool buttonsActive = false;
     public GameObject resolutionWindow
     {
         // most likely will be used for the game scene manager for updating the scores.
@@ -32,7 +35,6 @@ public class MainMenuManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
     {
-
         //resolutionWindow.SetActive(false);
 
         // make it interactable
@@ -47,6 +49,24 @@ public class MainMenuManager : MonoBehaviour
         StartCoroutine(FadeIn(true, fadeSpeed));
 
         windowManager = FindAnyObjectByType<WindowManager>();
+    }
+
+    protected void Update()
+    {
+        // this section is designed to hide ans show the button canvas so that the player does not accidentally press the quit button mid game. That would be really bahd.
+        if (stateManager.currentState == StateManager.State.MainMenu && !buttonsActive)
+        {
+            buttonCanvas.SetActive(true);
+            buttonsActive = true;
+        }
+        else
+        {
+            if (stateManager.currentState != StateManager.State.MainMenu && buttonsActive)
+            {
+                buttonCanvas.SetActive(false);
+                buttonsActive = false;
+            }
+        }
     }
 
     IEnumerator FadeIn(bool fadeIn, float speed)
@@ -74,7 +94,7 @@ public class MainMenuManager : MonoBehaviour
         // just as an extra precaution
         fadeBg.color = targetColor;
     */
-    }
+    } 
 
     // resets the Gameplay scene so that we can start over again with a fresh game.
     private void SetupGameScene()
