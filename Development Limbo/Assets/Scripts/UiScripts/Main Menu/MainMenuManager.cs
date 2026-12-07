@@ -7,18 +7,26 @@ using System.Collections.Generic;
 public class MainMenuManager : MonoBehaviour
 {
     // Inspector Assigned Variables
+    [Header("Fade Variables")]
     [SerializeField] protected Image fadeBg = null;
     [SerializeField] protected float fadeSpeed = 1.5f;
+
+    [Header("Manager Variables")]
     [SerializeField] private StateManager stateManager;
     [SerializeField] private GameManager gameManager;
-    [SerializeField] private WindowManager windowManager;
+    private WindowManager windowManager;
 
+
+    [Header("Window Reference Variables")]
     [SerializeField] protected GameObject _resolutionWindow = null;
-    [SerializeField] protected GameObject _creditsWindow = null;
+    [SerializeField] protected GameObject creditsWindow = null;
+    [SerializeField] protected GameObject devLogWindow = null;
+    [SerializeField] protected GameObject settingsWindow = null;
 
     public GameObject resolutionWindow
     {
-        get { return resolutionWindow; }
+        // most likely will be used for the game scene manager for updating the scores.
+        get { return _resolutionWindow; }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -38,11 +46,12 @@ public class MainMenuManager : MonoBehaviour
         // make the game fade in at opening. More Streamlined...
         StartCoroutine(FadeIn(true, fadeSpeed));
 
-        WindowManager windowManager = GetComponent<WindowManager>();
+        windowManager = FindAnyObjectByType<WindowManager>();
     }
 
     IEnumerator FadeIn(bool fadeIn, float speed)
     {
+        /*
         // initializes all values
         Color targetColor = fadeIn ? new Color(0f, 0f, 0f, 0f) : new Color(0f, 0f, 0f, 1f);
         Color startColor = fadeIn ? new Color(0f, 0f, 0f, 1f) : new Color(0f, 0f, 0f, 0f);
@@ -56,11 +65,15 @@ public class MainMenuManager : MonoBehaviour
 
             // Increment timing by the time passed since last frame.
             timing += Time.deltaTime;
-
+        }
+        */
+        {
             yield return null;
         }
+    /*
         // just as an extra precaution
         fadeBg.color = targetColor;
+    */
     }
 
     // resets the Gameplay scene so that we can start over again with a fresh game.
@@ -88,12 +101,6 @@ public class MainMenuManager : MonoBehaviour
         Invoke ("LoadGame", fadeSpeed);
     }
 
-    public void Credits()
-    {
-        Invoke("ShowCredits", 0f);
-        //instance.transform.setParent(Credits)
-    }
-
 
     public void Quit()
     {
@@ -110,10 +117,6 @@ public class MainMenuManager : MonoBehaviour
         Invoke("QuitGame", fadeSpeed);
     }
 
-
-
-
-
     // Button Functions: These are called after the fade is complete. Loads the new scene.
 
 
@@ -127,8 +130,29 @@ public class MainMenuManager : MonoBehaviour
 
     public void ShowCredits()
     {
-        windowManager.OpenWindow(_creditsWindow);
+        // checks of the window manager and credit window are assigned. if not then we're screwed
+        if (windowManager == null || creditsWindow == null) return;
+
+        windowManager.OpenWindow(creditsWindow);
     }
+
+    public void ShowDevLogs()
+    {
+        // checks of the window manager and credit window are assigned. if not then we're screwed
+        if (windowManager == null || devLogWindow == null) return;
+
+        windowManager.OpenWindow(devLogWindow);
+    }
+
+    public void ShowSettings()
+    {
+        // checks of the window manager and credit window are assigned. if not then we're screwed
+        if (windowManager == null || settingsWindow == null) return;
+
+        windowManager.OpenWindow(settingsWindow);
+    }
+
+
     public void QuitGame()
     {
         // Quits the game after the fade out is complete.
