@@ -7,16 +7,25 @@ using System.Collections.Generic;
 public class MainMenuManager : MonoBehaviour
 {
     // Inspector Assigned Variables
-    [SerializeField] protected Image _fadeBg = null;
-    [SerializeField] protected float _fadeSpeed = 1.5f;
-    [SerializeField] protected GameObject _scalablePanel = null; // hoping to use it for movabl panels
-    [SerializeField] protected Transform _targetedCanvas = null; // targets specific canvas for updating.
-    [SerializeField]private StateManager _stateManager;
-    [SerializeField]private GameManager _gameManager;
+    [SerializeField] protected Image fadeBg = null;
+    [SerializeField] protected float fadeSpeed = 1.5f;
+    [SerializeField] private StateManager stateManager;
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private WindowManager windowManager;
+
+    [SerializeField] protected GameObject _resolutionWindow = null;
+    [SerializeField] protected GameObject _creditsWindow = null;
+
+    public GameObject resolutionWindow
+    {
+        get { return resolutionWindow; }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
     {
+
+        //resolutionWindow.SetActive(false);
 
         // make it interactable
         Cursor.visible = true;
@@ -24,15 +33,12 @@ public class MainMenuManager : MonoBehaviour
 
 
         // the Fade Panel Must be oaque at Start
-        _fadeBg.color = new Color(0f, 0f, 0f, 1f);
+        fadeBg.color = new Color(0f, 0f, 0f, 1f);
 
         // make the game fade in at opening. More Streamlined...
-        StartCoroutine(FadeIn(true, _fadeSpeed));
-    }
+        StartCoroutine(FadeIn(true, fadeSpeed));
 
-    public void NewWindow()
-    {
-        Instantiate(_scalablePanel,_targetedCanvas,false);
+        WindowManager windowManager = GetComponent<WindowManager>();
     }
 
     IEnumerator FadeIn(bool fadeIn, float speed)
@@ -43,10 +49,10 @@ public class MainMenuManager : MonoBehaviour
 
         float timing = 0.0f;
 
-        while (timing <= _fadeSpeed)
+        while (timing <= fadeSpeed)
         {
             // Loop runs until target color is reached.
-            _fadeBg.color = Color.Lerp(startColor, targetColor, timing / speed);
+            fadeBg.color = Color.Lerp(startColor, targetColor, timing / speed);
 
             // Increment timing by the time passed since last frame.
             timing += Time.deltaTime;
@@ -54,15 +60,15 @@ public class MainMenuManager : MonoBehaviour
             yield return null;
         }
         // just as an extra precaution
-        _fadeBg.color = targetColor;
+        fadeBg.color = targetColor;
     }
 
     // resets the Gameplay scene so that we can start over again with a fresh game.
     private void SetupGameScene()
     {
-        _gameManager.playerLives = 5;
-        _gameManager.playerAccuracy = 0;
-        _gameManager.playerStreak = 0;
+        gameManager.playerLives = 5;
+        gameManager.playerAccuracy = 0;
+        gameManager.playerStreak = 0;
     }
 
 
@@ -76,15 +82,15 @@ public class MainMenuManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
 
         // call the coroutine to fade out the screen and load the new scene.
-        StartCoroutine(FadeIn(false, _fadeSpeed));
+        StartCoroutine(FadeIn(false, fadeSpeed));
 
         // we wait for the Fade to pass, then we start new scene.
-        Invoke ("LoadGame", _fadeSpeed);
+        Invoke ("LoadGame", fadeSpeed);
     }
 
     public void Credits()
     {
-        NewWindow();
+        Invoke("ShowCredits", 0f);
         //instance.transform.setParent(Credits)
     }
 
@@ -98,10 +104,10 @@ public class MainMenuManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
 
         // call the coroutine to fade out the screen and load the new scene.
-        StartCoroutine(FadeIn(false, _fadeSpeed));
+        StartCoroutine(FadeIn(false, fadeSpeed));
 
         // we wait for the Fade to pass, then we start new scene.
-        Invoke("QuitGame", _fadeSpeed);
+        Invoke("QuitGame", fadeSpeed);
     }
 
 
@@ -116,9 +122,13 @@ public class MainMenuManager : MonoBehaviour
         // Loads the new scene after the fade out is complete.
         // Sets up gameplay scene
         SetupGameScene();
-        _stateManager.ActivateState(StateManager.State.Gameplay);
+        stateManager.ActivateState(StateManager.State.Gameplay);
     }
 
+    public void ShowCredits()
+    {
+        windowManager.OpenWindow(_creditsWindow);
+    }
     public void QuitGame()
     {
         // Quits the game after the fade out is complete.

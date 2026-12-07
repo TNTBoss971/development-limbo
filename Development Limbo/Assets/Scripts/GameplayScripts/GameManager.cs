@@ -31,11 +31,6 @@ public class GameManager : MonoBehaviour
     public float shieldRegenTime; // the time stamp at which a shield regens
     public float shieldRegenLength; // how long it takes to regen a shield in seconds
 
-    // Lore Info
-    public int _loreLevelInteger = 0; // Very self explanatory. The greater the number, the more lore you get
-    public float _loreDifficulty = 3; // higher the number, the harder it is to get lore for the game
-    public float _lastScore = 0; // stores the last score the player had before recent score. (Lore Level Reasons...)
-
     [Header("Input Objects Info")]
     public GameObject targetedInput; // always the first object in inputObjectQueue
 
@@ -56,6 +51,7 @@ public class GameManager : MonoBehaviour
     public GameObject focusIndicator; // tells the player which input is first in queue
 
     [Header("Managers")]
+    private MainMenuManager mainMenuManager;
     private InputObjectManager inputObjectManager;
     public ColorManager colorManager;
 
@@ -78,6 +74,7 @@ public class GameManager : MonoBehaviour
     {
         inputObjectManager = GetComponentInChildren<InputObjectManager>();
         stateManager = GetComponentInParent<StateManager>();
+        mainMenuManager = GetComponentInParent<MainMenuManager>();
 
         // define input actions
         attackAction = InputSystem.actions.FindAction("AttackInput");
