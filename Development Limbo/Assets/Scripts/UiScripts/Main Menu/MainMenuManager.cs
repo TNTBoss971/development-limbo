@@ -10,8 +10,8 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] protected float fadeSpeed = 1.5f;
 
     [Header("Manager Variables")]
-    [SerializeField] private StateManager stateManager;
-    [SerializeField] private GameManager gameManager;
+    private StateManager stateManager;
+    private GameManager gameManager;
     private WindowManager windowManager;
 
 
@@ -48,7 +48,9 @@ public class MainMenuManager : MonoBehaviour
         // make the game fade in at opening. More Streamlined...
         StartCoroutine(FadeIn(true, fadeSpeed));
 
-        windowManager = FindAnyObjectByType<WindowManager>();
+        windowManager = GetComponentInChildren<WindowManager>();
+        gameManager = transform.parent.GetComponentInChildren<GameManager>();
+        stateManager = GetComponentInParent<StateManager>();
     }
 
     protected void Update()
@@ -170,6 +172,11 @@ public class MainMenuManager : MonoBehaviour
         if (windowManager == null || settingsWindow == null) return;
 
         windowManager.OpenWindow(settingsWindow);
+    }
+
+    public void CloseWindow()
+    {
+        windowManager.CloseWindow();
     }
 
 

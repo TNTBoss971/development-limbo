@@ -4,6 +4,7 @@ public class WindowManager : MonoBehaviour
 {
     [SerializeField] protected GameObject windowCloseButton = null;
     [SerializeField] protected GameObject windowHeader = null; // prefab for the window to be spawned.
+    public GameObject activeWindow;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,14 +19,20 @@ public class WindowManager : MonoBehaviour
 
     public void OpenWindow(GameObject windowObject)
     {
+        if (activeWindow != null)
+        {
+            activeWindow.SetActive(false);
+        }
         windowObject.SetActive(true);
+        activeWindow = windowObject;
     }
 
-    public void CloseWindow(GameObject windowObject)
+    public void CloseWindow()
     {
-        if (windowCloseButton)
+        if (activeWindow != null)
         {
-            windowObject.SetActive(false);
+            activeWindow.SetActive(false);
+            activeWindow = null;
         }
     }
 }
