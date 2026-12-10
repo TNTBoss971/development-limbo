@@ -5,10 +5,11 @@ public class WindowManager : MonoBehaviour
     [SerializeField] protected GameObject windowCloseButton = null;
     [SerializeField] protected GameObject windowHeader = null; // prefab for the window to be spawned.
     public GameObject activeWindow;
+    private WindowTransformController windowTransformController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        windowTransformController = FindAnyObjectByType<WindowTransformController>();
     }
 
     // Update is called once per frame
@@ -25,6 +26,7 @@ public class WindowManager : MonoBehaviour
         }
         windowObject.SetActive(true);
         activeWindow = windowObject;
+        windowTransformController.tiedWindowTransform = windowObject.GetComponent<RectTransform>();
     }
 
     public void CloseWindow()
