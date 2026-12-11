@@ -126,7 +126,7 @@ ScriptedImporter:
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 9
-    border: {x: 19, y: 7, z: 13, w: 10}
+    border: {x: 24, y: 6, z: 13, w: 14}
     customData: 
     rect:
       serializedVersion: 2

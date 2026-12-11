@@ -27,6 +27,7 @@ public class WindowManager : MonoBehaviour
         windowObject.SetActive(true);
         activeWindow = windowObject;
         windowTransformController.tiedWindowTransform = windowObject.GetComponent<RectTransform>();
+        windowTransformController.transform.localPosition = Vector2.zero;
     }
 
     public void CloseWindow()

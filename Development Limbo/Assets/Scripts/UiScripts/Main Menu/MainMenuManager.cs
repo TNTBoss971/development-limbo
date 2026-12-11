@@ -12,7 +12,7 @@ public class MainMenuManager : MonoBehaviour
     [Header("Manager Variables")]
     private StateManager stateManager;
     private GameManager gameManager;
-    private WindowManager windowManager;
+    public WindowManager windowManager;
 
 
     [Header("Window Reference Variables")]
@@ -170,7 +170,7 @@ public class MainMenuManager : MonoBehaviour
     {
         // checks of the window manager and credit window are assigned. if not then we're screwed
         if (windowManager == null || settingsWindow == null) return;
-
+        Debug.Log("HaiiI!!");
         windowManager.OpenWindow(settingsWindow);
     }
 
