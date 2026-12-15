@@ -29,7 +29,7 @@ public class DevLogsManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        LoreKeyCalculator();
+        //LoreKeyCalculator();
     }
 
     public void LoreKeyCalculator()
@@ -46,7 +46,7 @@ public class DevLogsManager : MonoBehaviour
         if (stateManager.currentState == StateManager.State.MainMenu)
         {
             loreLevelInteger = (int)(loreLevelInteger * gameManager.playerAccuracy);
-            dataManager.lastScore += loreLevelInteger;
+            //dataManager.lastScore += loreLevelInteger;
         }
     }
 

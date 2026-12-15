@@ -13,6 +13,9 @@ public class StateManager : MonoBehaviour
     public State currentState;
 
     private GameManager gameManager;
+    private DataManager dataManager;
+    private MainMenuManager mainMenuManager;
+    private WindowManager windowManager;
 
     public LayerMask gameplayLayers;
     public LayerMask mainMenuLayers;
@@ -21,6 +24,9 @@ public class StateManager : MonoBehaviour
     void Start()
     {
         gameManager = GetComponentInChildren<GameManager>();
+        dataManager = GetComponentInChildren<DataManager>();
+        mainMenuManager = GetComponentInChildren<MainMenuManager>();
+        windowManager = GetComponentInChildren<WindowManager>();
 
         if (currentState == State.Gameplay)
         {
@@ -57,7 +63,17 @@ public class StateManager : MonoBehaviour
     {
         if (targetState == State.Gameplay)
         {
+            Debug.Log("Game Started");
             gameManager.StartGame();
+        }
+        // if transitioning from Gameplay to main menu
+        if (targetState == State.MainMenu && currentState == State.Gameplay)
+        {
+            // calculate lore level
+            dataManager.Calculate(DataManager.CallableCalculations.LoreLevel);
+
+            // open the resolution screen
+            windowManager.OpenWindow(mainMenuManager.resolutionWindow);
         }
         currentState = targetState;
     }

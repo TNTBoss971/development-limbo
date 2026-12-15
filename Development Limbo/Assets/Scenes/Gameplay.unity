@@ -1355,7 +1355,7 @@ MonoBehaviour:
   fadeBg: {fileID: 0}
   fadeSpeed: 1.5
   windowManager: {fileID: 0}
-  _resolutionWindow: {fileID: 0}
+  resolutionWindow: {fileID: 0}
   creditsWindow: {fileID: 0}
   devLogWindow: {fileID: 0}
   settingsWindow: {fileID: 0}
@@ -4828,6 +4828,10 @@ MonoBehaviour:
   lastAccuracy: 0
   difficulty: 0
   loreLevel: 0
+  loreProgress: 0
+  loreThreshold: 0
+  netLoreLevel: 0
+  netLoreProgress: 0
 --- !u!1 &552141124
 GameObject:
   m_ObjectHideFlags: 0
@@ -5128,13 +5132,34 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8526989936037864406, guid: 008a9a97567027f4f90afa8902754bb7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 447462050}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1959664901417617367, guid: 008a9a97567027f4f90afa8902754bb7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 561195659}
   m_SourcePrefab: {fileID: 100100000, guid: 008a9a97567027f4f90afa8902754bb7, type: 3}
 --- !u!224 &561195655 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8526989936037864406, guid: 008a9a97567027f4f90afa8902754bb7, type: 3}
   m_PrefabInstance: {fileID: 561195654}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &561195659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246808688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6513a3127470284b80351ee66b3e853, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dataManager: {fileID: 550018515}
+  progressBar: {fileID: 1669193255}
+  fillTime: 2
+  isFilling: 0
+  fillStartTime: 0
+  fillEndTime: 0
 --- !u!1 &609361228
 GameObject:
   m_ObjectHideFlags: 0
@@ -13626,7 +13651,7 @@ MonoBehaviour:
       - m_Target: {fileID: 2089723844}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: ShowCredits
-        m_Mode: 1
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -14136,7 +14161,7 @@ MonoBehaviour:
   fadeBg: {fileID: 181589782}
   fadeSpeed: 1.5
   windowManager: {fileID: 0}
-  _resolutionWindow: {fileID: 246808688}
+  resolutionWindow: {fileID: 246808688}
   creditsWindow: {fileID: 1959664901328048238}
   devLogWindow: {fileID: 1617416403}
   settingsWindow: {fileID: 2135129995}

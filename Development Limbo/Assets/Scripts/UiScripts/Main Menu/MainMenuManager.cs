@@ -16,7 +16,7 @@ public class MainMenuManager : MonoBehaviour
 
 
     [Header("Window Reference Variables")]
-    [SerializeField] protected GameObject _resolutionWindow = null;
+    public GameObject resolutionWindow = null;
     [SerializeField] protected GameObject creditsWindow = null;
     [SerializeField] protected GameObject devLogWindow = null;
     [SerializeField] protected GameObject settingsWindow = null;
@@ -26,11 +26,6 @@ public class MainMenuManager : MonoBehaviour
 
     // private variables
     private bool buttonsActive = false;
-    public GameObject resolutionWindow
-    {
-        // most likely will be used for the game scene manager for updating the scores.
-        get { return _resolutionWindow; }
-    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected void Start()
@@ -170,7 +165,7 @@ public class MainMenuManager : MonoBehaviour
     {
         // checks of the window manager and credit window are assigned. if not then we're screwed
         if (windowManager == null || settingsWindow == null) return;
-        Debug.Log("HaiiI!!");
+
         windowManager.OpenWindow(settingsWindow);
     }
 

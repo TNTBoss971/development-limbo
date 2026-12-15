@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
     private MainMenuManager mainMenuManager;
     private InputObjectManager inputObjectManager;
     public ColorManager colorManager;
+    private DataManager dataManager;
 
     [Header("Prefabs")]
 
@@ -75,6 +76,7 @@ public class GameManager : MonoBehaviour
         inputObjectManager = GetComponentInChildren<InputObjectManager>();
         stateManager = GetComponentInParent<StateManager>();
         mainMenuManager = GetComponentInParent<MainMenuManager>();
+        dataManager = transform.parent.GetComponentInChildren<DataManager>();
 
         // define input actions
         attackAction = InputSystem.actions.FindAction("AttackInput");
@@ -361,6 +363,7 @@ public class GameManager : MonoBehaviour
         }
         else if (valueId == PlayerValue.Score)
         {
+            Debug.Log("Score Added.");
             // alter the score
             playerScore += (int)alterAmount;
             // then find the desired effect and play it
@@ -449,6 +452,11 @@ public class GameManager : MonoBehaviour
     public void EndGame()
     {
         isGameActive = false;
+
+        // send required data
+        dataManager.lastScore = playerScore;
+        dataManager.lastAccuracy = playerAccuracy;
+        
         // delete all input objects
         inputObjectManager.Purge();
 
@@ -467,6 +475,7 @@ public class GameManager : MonoBehaviour
         
         // reset all run-dependent values
         playerMisses = 0;
+        playerHits = 0;
         playerScore = 0;
         playerStreak = 0;
 
