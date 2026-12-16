@@ -30,6 +30,8 @@ public class DataManager : MonoBehaviour
         
     }
 
+
+
     public void Calculate(CallableCalculations calledCalculation)
     {
         if (calledCalculation == CallableCalculations.LoreLevel)

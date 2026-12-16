@@ -14,7 +14,7 @@ public class ResolutionWindowController : MonoBehaviour
     public float fillStartTime;
     public float fillEndTime;
 
-    public float[] fillSplitTimes;
+    public float[] fillSplitTimes; // times to tranisition to the next split
     public int currentSplit;
 
     public int previousLoreLevel;
@@ -31,10 +31,42 @@ public class ResolutionWindowController : MonoBehaviour
     {
         if (isFilling)
         {
+            // define what level to use as basis for current split
             previousLoreLevel = dataManager.loreLevel - dataManager.netLoreLevel + currentSplit;
+            // set bar's max value according to current split
             progressBar.maxValue = Mathf.Pow(2, previousLoreLevel) * 10;
-            progressBar.value = dataManager.loreProgress - dataManager.netLoreProgress + dataManager.netLoreProgress * ((Time.time - fillStartTime) / fillTime);
+            // find starting progress if nessiary
+            float existingProgress = 0;
+            if (currentSplit == 0)
+            {
+                existingProgress = dataManager.loreProgress - dataManager.netLoreProgress;
+            }
+            // find split length
+            float splitLength = fillSplitTimes[currentSplit + 1] - fillSplitTimes[currentSplit];
+            // find how much of the bar to fill, compensating for past splits
+            float currentSplitPrecentage = (Time.time - fillStartTime - splitLength*currentSplit) / (fillSplitTimes[currentSplit + 1] - splitLength * currentSplit);
+            // find how much progress to use as a base value
+            float progressValue = 0;
+            if (currentSplit == dataManager.netLoreLevel) // if it is the last split, 
+            {
+                progressValue = dataManager.loreProgress; // use current progress in lore level
+            }
+            else // otherwise, 
+            {
+                progressValue = progressBar.maxValue; // just use the max of the bar, as we have to fill it all the way up
+            }
+            // assign bar value
+            progressBar.value = existingProgress + progressValue * currentSplitPrecentage;
 
+            // if at the end of this split
+            if (Time.time > fillStartTime + fillSplitTimes[currentSplit+1])
+            {
+                Debug.Log("Finished Split" + currentSplit);
+                // progress to next split
+                currentSplit++;
+            }
+
+            // end fill if time is out
             if (Time.time > fillEndTime)
             {
                 isFilling = false;
@@ -44,15 +76,22 @@ public class ResolutionWindowController : MonoBehaviour
 
     private void Awake()
     {
+        // start the fill
         isFilling = true;
+        // assign basic times
         fillStartTime = Time.time;
         fillEndTime = Time.time + fillTime;
 
-        fillSplitTimes = new float[dataManager.netLoreLevel+1];
+        // find how many times the bar needs to fill (each fill is a split)
+        // there is an extra space for the total time
+        fillSplitTimes = new float[dataManager.netLoreLevel+2];
+        // divide total time equally amongst all splits
         for (int i = 0; i < dataManager.netLoreLevel+1; i++)
         {
-            fillSplitTimes[i] = fillStartTime / (dataManager.netLoreLevel + 1) * i;
+            fillSplitTimes[i] = fillTime / (dataManager.netLoreLevel + 1) * i;
         }
+        // set the last value to total time
+        fillSplitTimes[fillSplitTimes.Length - 1] = fillTime;
         currentSplit = 0;
     }
 }

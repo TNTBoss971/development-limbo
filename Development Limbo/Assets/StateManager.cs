@@ -58,6 +58,18 @@ public class StateManager : MonoBehaviour
     {
         ActivateState(State.MainMenu);
     }
+    [ContextMenu("Test Resolution 100")]
+    public void DebugEnterTestResolutionAction()
+    {
+        dataManager.lastScore = 100;
+        dataManager.lastAccuracy = 1;
+
+        // calculate lore level
+        dataManager.Calculate(DataManager.CallableCalculations.LoreLevel);
+
+        // open the resolution screen
+        windowManager.OpenWindow(mainMenuManager.resolutionWindow);
+    }
 
     public void ActivateState(State targetState)
     {

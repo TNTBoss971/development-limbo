@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,8 +10,12 @@ public class BarController : MonoBehaviour
     public float startingValue;
     public float value;
 
+    public Transform[] children = new Transform[0];
+    public Vector2[] childrenStartPosition = new Vector2[0];
+
     [Header("Bar Config")]
     public bool doGreenToRedTransition;
+    public bool repositionChildren;
     public enum ScaleLoc
     {
         UpDownMid,
@@ -28,29 +33,51 @@ public class BarController : MonoBehaviour
     {
         barTransform = gameObject.GetComponent<RectTransform>();
         startPos = barTransform.localPosition;
+        
+        // get all children
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            children.Append(transform.GetChild(i));
+            childrenStartPosition.Append(transform.GetChild(i).localPosition);
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        bool isScalingUpDown = barScaleLocation == ScaleLoc.UpDownMid;
+        bool isScalingFromSide = barScaleLocation == ScaleLoc.LeftRight;
+
+        float verticalScaleValue = 1;
+        float horizontalScaleValue = 1;
+
+        if (isScalingUpDown)
+        {
+            verticalScaleValue = (value / maxValue);
+        }
+        else
+        {
+            horizontalScaleValue = (value / maxValue);
+        }
+
         // scale the bar as directed
-        if (barScaleLocation == ScaleLoc.UpDownMid)
+        barTransform.sizeDelta = new Vector2(horizontalScaleValue * barSizeX, verticalScaleValue * barSizeY);
+        
+        // position the bar correctly pls
+        if (isScalingFromSide)
         {
-            // scale from middle on the y axis
-            barTransform.sizeDelta = new Vector2(barSizeX, (value / maxValue) * barSizeY);
+            barTransform.localPosition = new Vector2(startPos.x - barSizeX / 2 + horizontalScaleValue * barSizeX / 2, startPos.y);
         }
-        else if (barScaleLocation == ScaleLoc.LeftRightMid)
+
+        if (repositionChildren)
         {
-            // scale from middle on the x axis
-            barTransform.sizeDelta = new Vector2((value / maxValue) * barSizeX, barSizeY);
+            for (int i = 0; i < children.Length; i++)
+            {
+                Transform child = children[i];
+                child.localPosition = new Vector2(childrenStartPosition[i].x * horizontalScaleValue, childrenStartPosition[i].y * verticalScaleValue);
+            }
         }
-        else if (barScaleLocation == ScaleLoc.LeftRight)
-        {
-            // scale from side on the x axis
-            barTransform.sizeDelta = new Vector2((value / maxValue) * barSizeX, barSizeY);
-            // position the bar correctly pls
-            barTransform.localPosition = new Vector2(startPos.x - barSizeX / 2 + (value / maxValue) * barSizeX / 2, startPos.y);
-        }
+        
 
         if (doGreenToRedTransition)
         {
