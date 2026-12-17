@@ -4905,6 +4905,8 @@ MonoBehaviour:
   loreLevel: 0
   loreProgress: 0
   loreThreshold: 0
+  existingPrecentage: 0
+  newPrecentage: 0
   netLoreLevel: 0
   netLoreProgress: 0
 --- !u!1 &552141124
