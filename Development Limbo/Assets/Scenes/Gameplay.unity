@@ -5073,7 +5073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1959664901417617367, guid: 008a9a97567027f4f90afa8902754bb7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3724650170237976067, guid: 008a9a97567027f4f90afa8902754bb7, type: 3}
       propertyPath: m_text

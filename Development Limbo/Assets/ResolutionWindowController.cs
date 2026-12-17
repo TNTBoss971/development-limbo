@@ -36,15 +36,25 @@ public class ResolutionWindowController : MonoBehaviour
             // set bar's max value according to current split
             progressBar.maxValue = Mathf.Pow(2, previousLoreLevel) * 10;
             // find starting progress if nessiary
-            float existingProgress = 0;
+            float existingPercent = 0;
             if (currentSplit == 0)
             {
-                existingProgress = dataManager.loreProgress - dataManager.netLoreProgress;
+                existingPercent = dataManager.existingPrecentage;
+                Debug.Log(existingPercent);
             }
             // find split length
             float splitLength = fillSplitTimes[currentSplit + 1] - fillSplitTimes[currentSplit];
-            // find how much of the bar to fill, compensating for past splits
-            float currentSplitPrecentage = (Time.time - fillStartTime - splitLength*currentSplit) / (fillSplitTimes[currentSplit + 1] - splitLength * currentSplit);
+
+            // offset time so that it "starts" when the split starts
+            float localTime = Time.time - fillStartTime - fillSplitTimes[currentSplit];
+
+            // find how much of the bar to fill, compensating for past splits and existing progress
+            float precentageDivisor = splitLength;// * 0.5f; // splitLength * existingPercent;
+            // find how much of the bar to fill
+            // subtract 
+            float currentSplitPrecentage = existingPercent + (localTime - splitLength * existingPercent) / precentageDivisor;
+
+
             // find how much progress to use as a base value
             float progressValue = 0;
             if (currentSplit == dataManager.netLoreLevel) // if it is the last split, 
@@ -56,7 +66,12 @@ public class ResolutionWindowController : MonoBehaviour
                 progressValue = progressBar.maxValue; // just use the max of the bar, as we have to fill it all the way up
             }
             // assign bar value
-            progressBar.value = existingProgress + progressValue * currentSplitPrecentage;
+            progressBar.value = progressValue * currentSplitPrecentage;
+            if (progressBar.value > progressBar.maxValue)
+            {
+                Debug.LogWarning("Excessive bar Value!!! Precentage: " + currentSplitPrecentage + " precentageDivisor: " + precentageDivisor + " precentageDividend: " + (localTime - existingPercent * progressBar.maxValue));
+            }
+            //existingProgress +
 
             // if at the end of this split
             if (Time.time > fillStartTime + fillSplitTimes[currentSplit+1])
@@ -74,8 +89,9 @@ public class ResolutionWindowController : MonoBehaviour
         }
     }
 
-    private void Awake()
+    private void OnEnable()
     {
+        Debug.Log("Resolution Window woke up!");
         // start the fill
         isFilling = true;
         // assign basic times

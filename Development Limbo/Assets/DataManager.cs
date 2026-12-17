@@ -1,3 +1,4 @@
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -11,6 +12,9 @@ public class DataManager : MonoBehaviour
 
     public float loreProgress;
     public float loreThreshold;
+
+    public float existingPrecentage;
+    public float newPrecentage;
 
     public int netLoreLevel; // required for displaying how much lore the player got last run
     public float netLoreProgress;
@@ -36,9 +40,12 @@ public class DataManager : MonoBehaviour
     {
         if (calledCalculation == CallableCalculations.LoreLevel)
         {
+            existingPrecentage = newPrecentage;
+
             netLoreProgress = lastScore * lastAccuracy;
             float totalProgress = loreProgress + netLoreProgress;
             loreThreshold = Mathf.Pow(2, loreLevel) * 10;
+
 
             // figure out how many loreLevels the player gained.
             netLoreLevel = 0;
@@ -53,6 +60,8 @@ public class DataManager : MonoBehaviour
             }
             loreLevel += netLoreLevel;
             loreProgress = totalProgress;
+
+            newPrecentage = loreProgress / loreThreshold;
         }
         
         
