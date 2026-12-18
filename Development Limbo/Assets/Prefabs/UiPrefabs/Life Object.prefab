@@ -90,6 +90,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 0
+  alpha: 1
   isBackground: 0
 --- !u!114 &-5652723303340497408
 MonoBehaviour:
@@ -106,7 +107,7 @@ MonoBehaviour:
   startingPosition: {x: 0, y: 0}
   startingRotation: {x: 0, y: 0, z: 0, w: 0}
   transformType: 0
-  verticalIntensity: 4
+  verticalIntensity: 2
   horizontalIntensity: 0
   rotationIntensity: 0
   cycleLength: 0.025

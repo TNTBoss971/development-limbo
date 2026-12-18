@@ -3531,7 +3531,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 3
   alpha: 1
-  isBackground: 0
+  isBackground: 1
 --- !u!1 &353534877
 GameObject:
   m_ObjectHideFlags: 0
@@ -13920,7 +13920,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   valueString: 
   templateString: 'Accuracy: %###'
-  value: 0
+  value: 1
   location: 1
   addZerosAtEnd: 0
 --- !u!114 &2031460218
